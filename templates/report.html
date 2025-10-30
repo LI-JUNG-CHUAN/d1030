@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>📊 各類別支出統計</h2>
+<table border="1" cellspacing="0" cellpadding="5">
+    <tr>
+        <th>分類</th>
+        <th>總金額</th>
+    </tr>
+    {% for category, total in summary.items() %}
+    <tr>
+        <td>{{ category }}</td>
+        <td>{{ '%.2f'|format(total) }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}
